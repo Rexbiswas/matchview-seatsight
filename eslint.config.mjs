@@ -34,6 +34,30 @@ const eslintConfig = defineConfig([
           message:
             "Read process.env only inside src/lib/env (use @/lib/env/client or @/lib/env/server).",
         },
+        {
+          selector:
+            "MemberExpression[object.name='process'][property.value='env']",
+          message:
+            "Read process.env only inside src/lib/env (use @/lib/env/client or @/lib/env/server).",
+        },
+        {
+          selector:
+            "MemberExpression[property.name='env'][object.property.name='process']",
+          message:
+            "Read process.env only inside src/lib/env (use @/lib/env/client or @/lib/env/server).",
+        },
+        {
+          selector:
+            "VariableDeclarator[init.name='process'] ObjectPattern Property[key.name='env']",
+          message:
+            "Read process.env only inside src/lib/env (use @/lib/env/client or @/lib/env/server).",
+        },
+        {
+          selector:
+            "VariableDeclarator[init.name='process'] ObjectPattern Property[key.value='env']",
+          message:
+            "Read process.env only inside src/lib/env (use @/lib/env/client or @/lib/env/server).",
+        },
       ],
     },
   },
