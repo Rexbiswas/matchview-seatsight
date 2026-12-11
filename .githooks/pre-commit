@@ -1,0 +1,11 @@
+#!/bin/sh
+set -e
+
+if ! command -v gitleaks >/dev/null 2>&1; then
+  echo "ERROR: gitleaks is not installed. Install it before committing:"
+  echo "  Windows: winget install Gitleaks.Gitleaks"
+  echo "  macOS:   brew install gitleaks"
+  exit 1
+fi
+
+gitleaks git --pre-commit --staged --verbose --redact
