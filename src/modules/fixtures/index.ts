@@ -1,3 +1,18 @@
-// Public entry point for the fixtures module.
-// No business logic yet (Phase 0.1).
-export {};
+export {
+  leagues,
+  matches,
+  matchStatusEnum,
+  teams,
+  type League,
+  type Match,
+  type MatchStatus,
+  type NewLeague,
+  type NewMatch,
+  type NewTeam,
+  type Team,
+} from "./schema";
+export {
+  getMatchById,
+  listMatches,
+  type ListMatchesFilter,
+} from "./repository";
