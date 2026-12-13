@@ -6,6 +6,7 @@ import Link from "next/link";
 import { AnimatePresence } from "motion/react";
 import * as m from "motion/react-m";
 import type { MockMatch } from "@/modules/fixtures";
+import { CurrencySwitcher } from "./CurrencySwitcher";
 
 interface InteractiveActionsProps {
   matches: readonly MockMatch[];
@@ -39,7 +40,9 @@ export function InteractiveActions({ matches }: InteractiveActionsProps) {
 
   return (
     <>
-      <div className="flex items-center gap-3">
+      <div className="flex items-center gap-2 sm:gap-3">
+        <CurrencySwitcher />
+
         <m.button
           type="button"
           aria-label="Search fixtures"
@@ -80,16 +83,38 @@ export function InteractiveActions({ matches }: InteractiveActionsProps) {
         </m.button>
 
         <m.span
-          whileHover={{ scale: 1.03 }}
-          whileTap={{ scale: 0.97 }}
+          whileHover={{ scale: 1.08 }}
+          whileTap={{ scale: 0.92 }}
           transition={{ type: "spring", stiffness: 440, damping: 28 }}
           className="inline-flex"
         >
           <Link
             href="/signin"
-            className="inline-flex min-h-[44px] items-center rounded-full border border-ink/25 px-5 text-sm font-medium text-ink transition-colors hover:border-ink hover:bg-ink hover:text-paper"
+            aria-label="Sign in"
+            title="Sign in"
+            className="inline-flex h-11 w-11 items-center justify-center rounded-full border border-ink/25 text-ink transition-colors hover:border-ink hover:bg-ink hover:text-paper sm:h-auto sm:min-h-[44px] sm:w-auto sm:px-5 sm:text-sm sm:font-medium"
           >
-            Sign in
+            <svg
+              aria-hidden="true"
+              viewBox="0 0 20 20"
+              fill="none"
+              className="h-[18px] w-[18px] sm:hidden"
+            >
+              <circle
+                cx="10"
+                cy="6.75"
+                r="3.25"
+                stroke="currentColor"
+                strokeWidth="1.6"
+              />
+              <path
+                d="M4 16.5c.7-2.6 3-4.25 6-4.25s5.3 1.65 6 4.25"
+                stroke="currentColor"
+                strokeWidth="1.6"
+                strokeLinecap="round"
+              />
+            </svg>
+            <span className="hidden sm:inline">Sign in</span>
           </Link>
         </m.span>
       </div>

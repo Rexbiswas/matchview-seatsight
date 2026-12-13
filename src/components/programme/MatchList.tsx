@@ -5,6 +5,8 @@ import { AnimatePresence } from "motion/react";
 import * as m from "motion/react-m";
 import type { MockMatch, StatusFilter } from "@/modules/fixtures";
 import { AnimatedArrow } from "./AnimatedArrow";
+import { formatConvertedPrice, type CurrencyCode } from "./currency";
+import { useCurrency } from "./CurrencyProvider";
 import { EditorialNavLink } from "./EditorialNavLink";
 import { LiveDot } from "./LiveDot";
 
@@ -25,11 +27,14 @@ const FILTER_TABS: ReadonlyArray<{
   { key: "finished", label: "Finished", href: "/?status=finished" },
 ];
 
-function getPriceOrStatusLabel(match: MockMatch): string {
+function getPriceOrStatusLabel(
+  match: MockMatch,
+  currency: CurrencyCode
+): string {
   if (match.status === "finished") return "Final";
   if (match.soldOut) return "Sold out";
   if (match.startingPriceEur !== null) {
-    return `from €${match.startingPriceEur}`;
+    return `from ${formatConvertedPrice(match.startingPriceEur, currency)}`;
   }
   return "TBA";
 }
@@ -39,6 +44,7 @@ export function MatchList({
   activeFilter,
   counts,
 }: MatchListProps) {
+  const { currency } = useCurrency();
   return (
     <section
       id="match-list"
@@ -147,7 +153,7 @@ export function MatchList({
                     </p>
 
                     <p className="hidden text-right text-sm font-medium text-muted tabular-nums md:block">
-                      {getPriceOrStatusLabel(match)}
+                      {getPriceOrStatusLabel(match, currency)}
                     </p>
                   </div>
 

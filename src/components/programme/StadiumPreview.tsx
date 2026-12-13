@@ -1,8 +1,12 @@
+"use client";
+
 import Image from "next/image";
 import Link from "next/link";
 import type { MockMatch } from "@/modules/fixtures";
 import stadiumHeroImg from "../../../public/images/stadium-hero.jpg";
 import { AnimatedArrow } from "./AnimatedArrow";
+import { formatConvertedPrice } from "./currency";
+import { useCurrency } from "./CurrencyProvider";
 import { LiveDot } from "./LiveDot";
 
 interface StadiumPreviewProps {
@@ -10,14 +14,19 @@ interface StadiumPreviewProps {
 }
 
 export function StadiumPreview({ match }: StadiumPreviewProps) {
-  const priceLabel =
-    match.startingPriceEur !== null ? `€${match.startingPriceEur}` : "€55";
+  const { currency, cycleCurrency } = useCurrency();
+  const baseEur = match.startingPriceEur ?? 55;
+  const priceLabel = formatConvertedPrice(baseEur, currency);
 
   return (
-    <div id="stadium-preview" data-hero-intro className="hidden md:flex md:flex-col">
+    <div
+      id="stadium-preview"
+      data-hero-intro
+      className="hidden md:flex md:flex-col"
+    >
       <section
         aria-label="Stadium preview"
-        className="relative flex-1 min-h-[380px] overflow-hidden rounded-[8px] border border-hairline bg-[#DDD7CA]"
+        className="relative min-h-[380px] flex-1 overflow-hidden rounded-[8px] border border-hairline bg-[#DDD7CA]"
       >
         <Image
           src={stadiumHeroImg}
@@ -41,16 +50,21 @@ export function StadiumPreview({ match }: StadiumPreviewProps) {
           </span>
         </div>
 
-        {/* Bottom seat CTA bar */}
+        {/* Bottom seat CTA bar with clickable currency converter */}
         <div className="absolute inset-x-4 bottom-4 flex items-center justify-between gap-4 rounded-full border border-white/60 bg-paper/68 p-2 pl-5 shadow-[0_12px_32px_rgba(17,17,16,0.18),inset_0_1px_1px_rgba(255,255,255,0.75)] ring-1 ring-ink/10 backdrop-blur-xl backdrop-saturate-150">
-          <div className="leading-tight">
+          <button
+            type="button"
+            onClick={cycleCurrency}
+            title="Click to convert currency"
+            className="min-h-[44px] cursor-pointer text-left leading-tight transition-opacity hover:opacity-75"
+          >
             <p className="text-[10px] font-semibold uppercase tracking-[0.08em] text-muted">
-              Seats from
+              Seats from ({currency})
             </p>
             <p className="text-xl font-semibold text-ink tabular-nums">
               {priceLabel}
             </p>
-          </div>
+          </button>
 
           <Link
             href={`/matches/${match.id}/seats`}

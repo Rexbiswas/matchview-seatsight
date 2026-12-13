@@ -10,6 +10,7 @@ import {
   computeLeagueStandings,
   computeTimelinePosition,
 } from "@/modules/live";
+import { formatConvertedPrice } from "@/components/programme/currency";
 
 describe("match timeline position math", () => {
   it("maps 0, 45, and 90 minutes to 0%, 50%, and 100%", () => {
@@ -78,5 +79,14 @@ describe("league standings computation", () => {
     expect(standings.length).toBeGreaterThanOrEqual(4);
     expect(standings[0].points).toBeGreaterThanOrEqual(standings[1].points);
     expect(standings.some((row) => row.isLive)).toBe(true);
+  });
+});
+
+describe("currency conversion helper", () => {
+  it("converts and formats EUR prices to country currencies", () => {
+    expect(formatConvertedPrice(55, "EUR")).toBe("€55");
+    expect(formatConvertedPrice(55, "INR")).toBe("₹5,033");
+    expect(formatConvertedPrice(55, "USD")).toBe("$59");
+    expect(formatConvertedPrice(55, "GBP")).toBe("£47");
   });
 });

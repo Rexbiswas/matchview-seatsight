@@ -6,6 +6,8 @@ import * as m from "motion/react-m";
 import type { MockMatch } from "@/modules/fixtures";
 import { computeLeagueStandings } from "@/modules/live";
 import { AnimatedArrow } from "./AnimatedArrow";
+import { formatConvertedPrice } from "./currency";
+import { useCurrency } from "./CurrencyProvider";
 import { LiveDot } from "./LiveDot";
 
 interface StandingsAndUpcomingProps {
@@ -13,6 +15,7 @@ interface StandingsAndUpcomingProps {
 }
 
 export function StandingsAndUpcoming({ matches }: StandingsAndUpcomingProps) {
+  const { currency } = useCurrency();
   const standings = computeLeagueStandings(matches, 1);
   const upcomingMatches = matches.filter((m) => m.status === "scheduled");
 
@@ -142,7 +145,7 @@ export function StandingsAndUpcoming({ matches }: StandingsAndUpcomingProps) {
                       {match.soldOut
                         ? "Sold out"
                         : match.startingPriceEur !== null
-                          ? `from €${match.startingPriceEur}`
+                          ? `from ${formatConvertedPrice(match.startingPriceEur, currency)}`
                           : "TBA"}
                     </p>
                   </div>
