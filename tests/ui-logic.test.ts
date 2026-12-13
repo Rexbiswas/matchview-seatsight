@@ -5,7 +5,11 @@ import {
   MOCK_MATCHES,
   normalizeStatusFilter,
 } from "@/modules/fixtures";
-import { buildMatchTimeline, computeTimelinePosition } from "@/modules/live";
+import {
+  buildMatchTimeline,
+  computeLeagueStandings,
+  computeTimelinePosition,
+} from "@/modules/live";
 
 describe("match timeline position math", () => {
   it("maps 0, 45, and 90 minutes to 0%, 50%, and 100%", () => {
@@ -65,5 +69,14 @@ describe("match status URL filter", () => {
         (m) => m.status === "finished"
       )
     ).toBe(true);
+  });
+});
+
+describe("league standings computation", () => {
+  it("computes and sorts points table rows from live and finished matches", () => {
+    const standings = computeLeagueStandings(MOCK_MATCHES, 1);
+    expect(standings.length).toBeGreaterThanOrEqual(4);
+    expect(standings[0].points).toBeGreaterThanOrEqual(standings[1].points);
+    expect(standings.some((row) => row.isLive)).toBe(true);
   });
 });

@@ -6,6 +6,7 @@ import * as m from "motion/react-m";
 import type { MockMatch, StatusFilter } from "@/modules/fixtures";
 import { AnimatedArrow } from "./AnimatedArrow";
 import { EditorialNavLink } from "./EditorialNavLink";
+import { LiveDot } from "./LiveDot";
 
 interface MatchListProps {
   matches: readonly MockMatch[];
@@ -42,13 +43,13 @@ export function MatchList({
     <section
       id="match-list"
       aria-labelledby="today-heading"
-      className="mt-12 pb-28 md:mt-14 md:pb-16"
+      className="mt-12 pb-8 md:mt-14 md:pb-10"
     >
       {/* Section header */}
       <div className="flex flex-wrap items-baseline justify-between gap-4 pb-5">
         <h2
           id="today-heading"
-          className="font-serif text-4xl leading-none tracking-tight text-ink sm:text-[44px]"
+          className="font-serif text-[clamp(2rem,4.2vw,2.75rem)] leading-none tracking-tight text-ink"
         >
           Today <span className="italic text-muted">23 May</span>
         </h2>
@@ -103,10 +104,7 @@ export function MatchList({
                   <div className="w-16 shrink-0 text-sm font-medium tabular-nums sm:w-20">
                     {isLive ? (
                       <span className="inline-flex items-center gap-1.5 font-semibold text-live-text">
-                        <span
-                          aria-hidden="true"
-                          className="h-1.5 w-1.5 rounded-full bg-signal"
-                        />
+                        <LiveDot size="sm" />
                         {match.liveMinute ?? 0}&apos;
                       </span>
                     ) : (

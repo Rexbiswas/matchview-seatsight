@@ -5,6 +5,7 @@ import { useLiveMatches } from "@/modules/live";
 import { LiveScoreboard } from "./LiveScoreboard";
 import { MatchList } from "./MatchList";
 import { StadiumPreview } from "./StadiumPreview";
+import { StandingsAndUpcoming } from "./StandingsAndUpcoming";
 
 interface LiveProgrammeProps {
   initialMatches: readonly MockMatch[];
@@ -69,6 +70,8 @@ export function LiveProgramme({
         activeFilter={activeFilter}
         counts={counts}
       />
+
+      <StandingsAndUpcoming matches={orderedMatches} />
     </main>
   );
 }

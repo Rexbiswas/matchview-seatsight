@@ -19,3 +19,4 @@ export {
   useLiveMatches,
   type UseLiveMatchesResult,
 } from "./useLiveMatches";
+export { computeLeagueStandings, type StandingRow } from "./standings";

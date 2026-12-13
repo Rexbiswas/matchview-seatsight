@@ -1,7 +1,9 @@
 import Image from "next/image";
 import Link from "next/link";
 import type { MockMatch } from "@/modules/fixtures";
+import stadiumHeroImg from "../../../public/images/stadium-hero.jpg";
 import { AnimatedArrow } from "./AnimatedArrow";
+import { LiveDot } from "./LiveDot";
 
 interface StadiumPreviewProps {
   match: MockMatch;
@@ -18,7 +20,7 @@ export function StadiumPreview({ match }: StadiumPreviewProps) {
         className="relative flex-1 min-h-[380px] overflow-hidden rounded-[8px] border border-hairline bg-[#DDD7CA]"
       >
         <Image
-          src="/images/stadium-hero.jpg"
+          src={stadiumHeroImg}
           alt={`Aerial view of ${match.venue.name} seating bowl and pitch`}
           fill
           sizes="(min-width: 1200px) 568px, (min-width: 768px) 50vw, 100vw"
@@ -34,10 +36,7 @@ export function StadiumPreview({ match }: StadiumPreviewProps) {
         {/* Floating block marker chip */}
         <div className="absolute left-1/2 top-[22%] -translate-x-1/2 rounded-full border border-white/60 bg-paper/70 px-3.5 py-1.5 text-xs font-medium text-ink shadow-[0_8px_24px_rgba(17,17,16,0.16),inset_0_1px_1px_rgba(255,255,255,0.75)] ring-1 ring-ink/10 backdrop-blur-xl backdrop-saturate-150">
           <span className="inline-flex items-center gap-2 tabular-nums">
-            <span
-              aria-hidden="true"
-              className="h-2 w-2 rounded-full bg-signal"
-            />
+            <LiveDot />
             Block 107 &middot; 372 left
           </span>
         </div>

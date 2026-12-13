@@ -11,6 +11,7 @@ import {
   type LiveGoalNotification,
 } from "@/modules/live";
 import { AnimatedArrow } from "./AnimatedArrow";
+import { LiveDot } from "./LiveDot";
 import { MatchTimeline } from "./MatchTimeline";
 
 interface LiveScoreboardProps {
@@ -22,7 +23,7 @@ interface LiveScoreboardProps {
 
 function RollingScore({ value }: { value: number }) {
   return (
-    <span className="relative inline-flex h-[1.05em] min-w-[0.7em] items-center justify-end overflow-hidden font-sans text-4xl font-semibold leading-none tabular-nums sm:text-5xl">
+    <span className="relative inline-flex h-[1.05em] min-w-[0.7em] items-center justify-end overflow-hidden font-sans text-[clamp(2.25rem,4.5vw,3rem)] font-semibold leading-none tabular-nums">
       <AnimatePresence mode="popLayout" initial={false}>
         <m.span
           key={value}
@@ -73,7 +74,7 @@ export function LiveScoreboard({
     <section
       data-hero-intro
       aria-label="Featured live match scoreboard"
-      className="flex flex-col justify-between rounded-[8px] bg-ink p-6 text-paper sm:p-8"
+      className="flex flex-col justify-between rounded-[8px] bg-ink p-[clamp(1.25rem,3vw,2rem)] text-paper"
     >
       {/* Screen-reader goal announcement */}
       <div className="sr-only" aria-live="polite" aria-atomic="true">
@@ -86,15 +87,15 @@ export function LiveScoreboard({
         {/* Top meta & connection state row */}
         <div className="flex flex-wrap items-center justify-between gap-3 text-[11px] font-semibold uppercase tracking-[0.08em]">
           <span className="inline-flex items-center gap-2 text-paper tabular-nums">
-            <span
-              aria-hidden="true"
-              className={`h-2 w-2 rounded-full ${
+            <LiveDot
+              ping={connectionState === "live"}
+              colorClass={
                 connectionState === "live"
                   ? "bg-signal"
                   : connectionState === "reconnecting"
                     ? "bg-amber-400"
                     : "bg-muted-on-ink"
-              }`}
+              }
             />
             {connectionState === "live" && `LIVE · ${minute}'`}
             {connectionState === "reconnecting" && "Reconnecting..."}
@@ -143,7 +144,7 @@ export function LiveScoreboard({
               >
                 {match.homeTeam.shortName ?? "HM"}
               </span>
-              <span className="truncate font-serif text-3xl leading-none tracking-tight sm:text-[42px]">
+              <span className="truncate font-serif text-[clamp(1.75rem,3.6vw,2.625rem)] leading-none tracking-tight">
                 {match.homeTeam.name}
               </span>
             </div>
@@ -165,7 +166,7 @@ export function LiveScoreboard({
               >
                 {match.awayTeam.shortName ?? "AW"}
               </span>
-              <span className="truncate font-serif text-3xl leading-none tracking-tight sm:text-[42px]">
+              <span className="truncate font-serif text-[clamp(1.75rem,3.6vw,2.625rem)] leading-none tracking-tight">
                 {match.awayTeam.name}
               </span>
             </div>
