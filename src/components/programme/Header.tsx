@@ -3,12 +3,16 @@ import { MOCK_MATCHES, type StatusFilter } from "@/modules/fixtures";
 import { EditorialNavLink } from "./EditorialNavLink";
 import { InteractiveActions } from "./InteractiveActions";
 
+export type HeaderNavKey = "matches" | "live" | "stadiums" | "tickets";
+
 interface HeaderProps {
   activeFilter?: StatusFilter;
+  activeNav?: HeaderNavKey;
 }
 
-export function Header({ activeFilter = "all" }: HeaderProps) {
-  const isLive = activeFilter === "live";
+export function Header({ activeFilter = "all", activeNav }: HeaderProps) {
+  const resolvedActive: HeaderNavKey =
+    activeNav ?? (activeFilter === "live" ? "live" : "matches");
 
   return (
     <header
@@ -31,23 +35,25 @@ export function Header({ activeFilter = "all" }: HeaderProps) {
             <EditorialNavLink
               href="/"
               label="Matches"
-              active={!isLive}
+              active={resolvedActive === "matches"}
               underlineId="header-nav-underline"
             />
             <EditorialNavLink
               href="/?status=live"
               label="Live"
-              active={isLive}
+              active={resolvedActive === "live"}
               underlineId="header-nav-underline"
             />
             <EditorialNavLink
-              href="/#stadium-preview"
+              href="/stadiums"
               label="Stadiums"
+              active={resolvedActive === "stadiums"}
               underlineId="header-nav-underline"
             />
             <EditorialNavLink
-              href="/#match-list"
+              href="/tickets"
               label="Tickets"
+              active={resolvedActive === "tickets"}
               underlineId="header-nav-underline"
             />
           </nav>

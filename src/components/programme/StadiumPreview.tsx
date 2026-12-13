@@ -27,12 +27,12 @@ export function StadiumPreview({ match }: StadiumPreviewProps) {
         />
 
         {/* Top-left venue & kickoff chip */}
-        <div className="absolute left-4 top-4 rounded-full border border-hairline bg-paper/95 px-3.5 py-1.5 text-[11px] font-semibold uppercase tracking-[0.06em] text-ink">
+        <div className="absolute left-4 top-4 rounded-full border border-white/60 bg-paper/70 px-3.5 py-1.5 text-[11px] font-semibold uppercase tracking-[0.06em] text-ink shadow-[0_8px_24px_rgba(17,17,16,0.14),inset_0_1px_1px_rgba(255,255,255,0.75)] ring-1 ring-ink/10 backdrop-blur-xl backdrop-saturate-150">
           {match.venue.name} &middot; SAT 23 MAY &middot; {match.kickoffLabel}
         </div>
 
         {/* Floating block marker chip */}
-        <div className="absolute left-1/2 top-[22%] -translate-x-1/2 rounded-full border border-hairline bg-paper/95 px-3.5 py-1.5 text-xs font-medium text-ink shadow-sm">
+        <div className="absolute left-1/2 top-[22%] -translate-x-1/2 rounded-full border border-white/60 bg-paper/70 px-3.5 py-1.5 text-xs font-medium text-ink shadow-[0_8px_24px_rgba(17,17,16,0.16),inset_0_1px_1px_rgba(255,255,255,0.75)] ring-1 ring-ink/10 backdrop-blur-xl backdrop-saturate-150">
           <span className="inline-flex items-center gap-2 tabular-nums">
             <span
               aria-hidden="true"
@@ -43,7 +43,7 @@ export function StadiumPreview({ match }: StadiumPreviewProps) {
         </div>
 
         {/* Bottom seat CTA bar */}
-        <div className="absolute inset-x-4 bottom-4 flex items-center justify-between gap-4 rounded-full border border-hairline bg-paper/95 p-2 pl-5 shadow-sm">
+        <div className="absolute inset-x-4 bottom-4 flex items-center justify-between gap-4 rounded-full border border-white/60 bg-paper/68 p-2 pl-5 shadow-[0_12px_32px_rgba(17,17,16,0.18),inset_0_1px_1px_rgba(255,255,255,0.75)] ring-1 ring-ink/10 backdrop-blur-xl backdrop-saturate-150">
           <div className="leading-tight">
             <p className="text-[10px] font-semibold uppercase tracking-[0.08em] text-muted">
               Seats from
