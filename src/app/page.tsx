@@ -1,17 +1,40 @@
-import TestScene from "@/components/three/TestScene";
+import { Suspense } from "react";
+import { Header } from "@/components/programme/Header";
+import { HomeSmoothScroll } from "@/components/programme/HomeSmoothScroll";
+import { LiveProgramme } from "@/components/programme/LiveProgramme";
+import { MobileNav } from "@/components/programme/MobileNav";
+import { MOCK_MATCHES, normalizeStatusFilter } from "@/modules/fixtures";
 
-export default function Home() {
+interface HomeContentProps {
+  searchParams: Promise<{ status?: string | string[] }>;
+}
+
+async function HomeContent({ searchParams }: HomeContentProps) {
+  const resolvedParams = await searchParams;
+  const activeFilter = normalizeStatusFilter(resolvedParams.status);
+
   return (
-    <main className="flex min-h-screen flex-col items-center justify-center gap-8 bg-slate-950 px-6 py-16 text-slate-100">
-      <div className="text-center">
-        <h1 className="text-4xl font-bold tracking-tight sm:text-5xl">
-          SeatSight
-        </h1>
-        <p className="mt-3 text-base text-slate-400">
-          Football fixtures, live scores &amp; 3D stadium seat picker
-        </p>
-      </div>
-      <TestScene />
-    </main>
+    <HomeSmoothScroll>
+      <Header activeFilter={activeFilter} />
+      <LiveProgramme
+        initialMatches={MOCK_MATCHES}
+        activeFilter={activeFilter}
+      />
+      <MobileNav activeFilter={activeFilter} />
+    </HomeSmoothScroll>
+  );
+}
+
+export default function Home(props: PageProps<"/">) {
+  return (
+    <Suspense
+      fallback={
+        <div className="min-h-screen bg-paper px-6 py-12 text-sm text-muted">
+          Loading matchday programme...
+        </div>
+      }
+    >
+      <HomeContent searchParams={props.searchParams} />
+    </Suspense>
   );
 }

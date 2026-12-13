@@ -9,4 +9,4 @@
 - [Drei](https://github.com/pmndrs/drei)
 
 ## 3D Models, Textures & HDRIs
-- *(Add attributions for 3D stadium models, textures, and HDRI environments as they are added to `public/`.)*
+- `public/images/stadium-hero.jpg` — Stadium model: Amsterdam ArenA by jungle_jim, [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/), modified *(temporary placeholder image; to be replaced by our own render in Phase 2)*.
